@@ -1,4 +1,5 @@
 import 'package:app/mechanic.dart';
+import 'package:app/register.dart';
 import 'package:app/select.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -208,16 +209,26 @@ class _loginState extends State<login> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Not a member? .'),
-                    Text(
-                      "Not a member? .",
-                      style: TextStyle(
-                        color: Color.fromRGBO(47, 114, 100, 1),
-                        fontWeight: FontWeight.bold,
+                    const Text('Not a member? '),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const RegisterPage()),
+                        );
+                      },
+                      child: const Text(
+                        "Create an account",
+                        style: TextStyle(
+                          color: Color.fromRGBO(47, 114, 100, 1),
+                          fontWeight: FontWeight.bold,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                     ),
                   ],
                 ),
+
 
                 SizedBox(
                   height: 20,

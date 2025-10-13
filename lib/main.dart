@@ -28,8 +28,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      // home: welcome(),
-      home: AuthGate(),
+      home: welcome(),
+      //home: AuthGate(),
 
     );
   }
