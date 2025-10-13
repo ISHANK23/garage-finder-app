@@ -11,6 +11,7 @@ import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 
 import 'MapSample.dart';
+import 'customer_profile.dart';
 
 
 const List<String> list = <String>[
@@ -117,33 +118,45 @@ class _selectState extends State<select> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: <Widget>[
-            DrawerHeader(
-              decoration: BoxDecoration(
-                color: Colors.black,
-              ),
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.black),
               child: Text(
                 'Profile',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 24),
               ),
             ),
+
+            // ✅ NEW: Go to Customer Profile
             ListTile(
-              leading: Icon(Icons.logout),
-              title: Text('Logout'),
+              leading: const Icon(Icons.person),
+              title: const Text('My Profile'),
+              onTap: () {
+                Navigator.pop(context); // close the drawer first
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CustomerProfileScreen()),
+                );
+              },
+            ),
+
+            const Divider(),
+
+            // Existing Logout
+            ListTile(
+              leading: const Icon(Icons.logout),
+              title: const Text('Logout'),
               onTap: () async {
                 Navigator.pop(context); // Close drawer first
-                await FirebaseAuth.instance.signOut(); // Sign out user
+                await FirebaseAuth.instance.signOut();
                 Navigator.of(context).pushReplacement(
                   MaterialPageRoute(builder: (context) => login()),
-                ); // Navigate to login screen
+                );
               },
-
             ),
           ],
         ),
       ),
+
 
       backgroundColor: Colors.black,
       body: SingleChildScrollView(
